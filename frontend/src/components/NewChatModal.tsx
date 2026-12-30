@@ -93,36 +93,36 @@ export const NewChatModal: React.FC<NewChatModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-5 shadow-2xl">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">
-            {isGroup ? 'New Group Chat' : 'New Conversation'}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md border-2 border-[#ff1a14] bg-[#0c0000] p-5 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#ff1a14]/40 pb-3">
+          <h3 className="font-workbench dr-glow-red text-xl uppercase tracking-wider">
+            {isGroup ? 'NEW GROUP →' : 'NEW CHAT →'}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/5 hover:text-white"
+            className="border border-[#ff1a14]/60 p-1 text-[#ff1a14] hover:bg-[#ff1a14] hover:text-[#0a0000]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-4 flex gap-2 rounded-xl bg-slate-950/80 p-1">
+        <div className="mt-4 flex border border-[#ff1a14]">
           <button
             type="button"
             onClick={() => setIsGroup(false)}
-            className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
-              !isGroup ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+            className={`flex-1 py-2 font-mono-ui text-xs font-bold uppercase transition ${
+              !isGroup ? 'bg-[#ff1a14] text-[#0a0000]' : 'text-[#ff1a14] hover:bg-[#1a0303]'
             }`}
           >
-            Direct Message
+            Direct DM
           </button>
           <button
             type="button"
             onClick={() => setIsGroup(true)}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
-              isGroup ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 border-l border-[#ff1a14] py-2 font-mono-ui text-xs font-bold uppercase transition ${
+              isGroup ? 'bg-[#ff1a14] text-[#0a0000]' : 'text-[#ff1a14] hover:bg-[#1a0303]'
             }`}
           >
             <Users className="h-3.5 w-3.5" />
@@ -135,31 +135,33 @@ export const NewChatModal: React.FC<NewChatModalProps> = ({
             type="text"
             value={groupTitle}
             onChange={(e) => setGroupTitle(e.target.value)}
-            placeholder="Group name (e.g., Weekend Crew)"
-            className="mt-3 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500"
+            placeholder="GROUP NAME…"
+            className="mt-3 w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2 font-mono-ui text-xs text-white placeholder-[#ff1a14]/45 outline-none focus:border-[#ff1a14]"
           />
         )}
 
         <div className="relative mt-3">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#ff1a14]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search people by name or username…"
-            className="w-full rounded-xl border border-white/10 bg-slate-950/70 py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500"
+            placeholder="SEARCH USERS…"
+            className="w-full border border-[#ff1a14]/70 bg-[#140202] py-2 pl-9 pr-3 font-mono-ui text-xs text-white placeholder-[#ff1a14]/45 outline-none focus:border-[#ff1a14]"
           />
         </div>
 
         {error && (
-          <p className="mt-2.5 text-xs text-rose-400">{error}</p>
+          <p className="mt-2.5 font-mono-ui text-xs text-[#ffd0ce]">ERROR: {error}</p>
         )}
 
         <div className="mt-3 max-h-64 space-y-1 overflow-y-auto pr-1">
           {loading ? (
-            <p className="py-8 text-center text-xs text-slate-500">Searching…</p>
+            <p className="py-8 text-center font-mono-ui text-xs uppercase text-[#ff6b66]">
+              Searching…
+            </p>
           ) : users.length === 0 ? (
-            <p className="py-8 text-center text-xs text-slate-500">
+            <p className="py-8 text-center font-mono-ui text-xs uppercase text-[#ff6b66]">
               No other users found.
             </p>
           ) : (
@@ -172,8 +174,10 @@ export const NewChatModal: React.FC<NewChatModalProps> = ({
                   onClick={() =>
                     isGroup ? toggleMember(u.id) : handleSelectDirect(u.id)
                   }
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition ${
-                    selected ? 'bg-indigo-600/20 ring-1 ring-indigo-500/40' : 'hover:bg-white/5'
+                  className={`flex w-full items-center gap-3 border px-3 py-2 text-left transition ${
+                    selected
+                      ? 'border-[#ff1a14] bg-[#ff1a14] text-[#0a0000]'
+                      : 'border-[#ff1a14]/25 bg-[#140202] text-white hover:border-[#ff1a14]'
                   }`}
                 >
                   <Avatar
@@ -183,13 +187,19 @@ export const NewChatModal: React.FC<NewChatModalProps> = ({
                     size="sm"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-white">
+                    <p className="truncate font-mono-ui text-xs font-bold uppercase">
                       {u.display_name}
                     </p>
-                    <p className="truncate text-xs text-slate-400">@{u.username}</p>
+                    <p
+                      className={`truncate font-mono-ui text-[10px] ${
+                        selected ? 'text-[#0a0000]/80' : 'text-[#ff1a14]'
+                      }`}
+                    >
+                      @{u.username}
+                    </p>
                   </div>
                   {isGroup && selected && (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500 text-white">
+                    <span className="flex h-5 w-5 items-center justify-center bg-[#0a0000] text-[#ff1a14]">
                       <Check className="h-3 w-3" />
                     </span>
                   )}
@@ -203,9 +213,9 @@ export const NewChatModal: React.FC<NewChatModalProps> = ({
           <button
             type="button"
             onClick={handleCreateGroup}
-            className="mt-4 w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            className="mt-4 w-full bg-[#ff1a14] py-2.5 font-mono-ui text-xs font-bold uppercase tracking-widest text-[#0a0000] transition hover:bg-[#ff3b35]"
           >
-            Create Group ({selectedIds.length} selected)
+            Create Group ({selectedIds.length} selected) →
           </button>
         )}
       </div>

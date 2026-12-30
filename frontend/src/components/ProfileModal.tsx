@@ -49,16 +49,18 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">Edit Profile</h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md border-2 border-[#ff1a14] bg-[#0c0000] p-6 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#ff1a14]/40 pb-3">
+          <h3 className="font-workbench dr-glow-red text-xl uppercase tracking-wider">
+            EDIT PROFILE →
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/5 hover:text-white"
+            className="border border-[#ff1a14]/60 p-1 text-[#ff1a14] hover:bg-[#ff1a14] hover:text-[#0a0000]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
@@ -68,13 +70,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
 
         <form onSubmit={handleSave} className="mt-5 space-y-4">
           {error && (
-            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
-              {error}
+            <div className="border border-[#ff1a14] bg-[#ff1a14]/15 px-3 py-2 font-mono-ui text-xs text-[#ffd0ce]">
+              ERROR: {error}
             </div>
           )}
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-300">
+            <label className="mb-1 block font-mono-ui text-[11px] font-bold uppercase text-[#ff1a14]">
               Display Name
             </label>
             <input
@@ -82,12 +84,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
               required
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2 font-mono-ui text-sm text-white outline-none focus:border-[#ff1a14]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-300">
+            <label className="mb-1 block font-mono-ui text-[11px] font-bold uppercase text-[#ff1a14]">
               Username
             </label>
             <input
@@ -96,12 +98,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
               pattern="[a-zA-Z0-9_]{3,30}"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2 font-mono-ui text-sm text-white outline-none focus:border-[#ff1a14]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-300">
+            <label className="mb-1 block font-mono-ui text-[11px] font-bold uppercase text-[#ff1a14]">
               Bio
             </label>
             <textarea
@@ -109,8 +111,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
               maxLength={300}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              placeholder="A short status or bio…"
-              className="w-full resize-none rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500"
+              placeholder="STATUS / BIO…"
+              className="w-full resize-none border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2 font-mono-ui text-sm text-white placeholder-[#ff1a14]/45 outline-none focus:border-[#ff1a14]"
             />
           </div>
 
@@ -118,16 +120,16 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl px-4 py-2 text-sm font-medium text-slate-300 hover:bg-white/5"
+              className="border border-[#ff1a14]/60 px-4 py-2 font-mono-ui text-xs font-bold uppercase text-[#ff1a14] hover:bg-[#1a0303]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+              className="bg-[#ff1a14] px-5 py-2 font-mono-ui text-xs font-bold uppercase text-[#0a0000] transition hover:bg-[#ff3b35] disabled:opacity-50"
             >
-              {saving ? 'Saving…' : 'Save Changes'}
+              {saving ? 'SAVING…' : 'SAVE →'}
             </button>
           </div>
         </form>

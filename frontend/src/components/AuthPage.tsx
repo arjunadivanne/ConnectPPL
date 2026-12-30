@@ -1,10 +1,18 @@
 import React, { useState } from 'react';
-import { MessageSquare, PhoneCall, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, MessageSquare, PhoneCall, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export const AuthPage: React.FC = () => {
+interface AuthPageProps {
+  initialMode?: 'signin' | 'signup';
+  onBackToLanding?: () => void;
+}
+
+export const AuthPage: React.FC<AuthPageProps> = ({
+  initialMode = 'signin',
+  onBackToLanding,
+}) => {
   const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -36,61 +44,69 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-slate-950 p-4">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-2xl backdrop-blur-xl md:grid-cols-2">
-        {/* Brand Panel */}
-        <div className="relative flex flex-col justify-between bg-gradient-to-br from-indigo-600 via-violet-600 to-slate-900 p-8 text-white">
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#0c0000] p-4">
+      <div className="grid w-full max-w-4xl overflow-hidden border-2 border-[#ff1a14] bg-[#0c0000] md:grid-cols-2">
+        {/* Safelight Red Brand Panel */}
+        <div className="relative flex flex-col justify-between bg-[#ff1a14] p-8 text-[#0a0000]">
           <div>
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-medium backdrop-blur">
-              <MessageSquare className="h-4 w-4" />
-              <span>CHATJO</span>
-            </div>
-            <h1 className="mt-6 text-3xl font-bold tracking-tight">
-              Instant messaging & crystal-clear audio calls.
+            {onBackToLanding && (
+              <button
+                type="button"
+                onClick={onBackToLanding}
+                className="mb-6 inline-flex items-center gap-2 border-2 border-[#0a0000] px-3 py-1 font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#0a0000] transition hover:bg-[#0a0000] hover:text-[#ff1a14]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back
+              </button>
+            )}
+            <div className="mb-4 h-5 w-10 bg-[#0a0000]" />
+            <h1 className="font-sixtyfour text-2xl uppercase leading-tight text-[#0a0000] sm:text-3xl">
+              CHATJO
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-indigo-100/90">
-              Built with React, FastAPI WebSockets, WebRTC peer-to-peer audio, and Supabase Postgres.
+            <p className="mt-4 text-sm font-medium leading-relaxed text-[#0a0000]">
+              Direct messaging & peer-to-peer audio calls inside a sharp, zero-noise darkroom interface.
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 text-sm text-indigo-100">
+          <div className="mt-8 space-y-3 font-mono-ui text-xs font-semibold uppercase text-[#0a0000]">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
-                <MessageSquare className="h-4 w-4" />
-              </div>
-              <span>Real-time 1:1 DMs, groups, typing & read receipts</span>
+              <span className="flex h-7 w-7 items-center justify-center bg-[#0a0000] text-[#ff1a14]">
+                <MessageSquare className="h-3.5 w-3.5" />
+              </span>
+              <span>Real-time DMs & groups</span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
-                <PhoneCall className="h-4 w-4" />
-              </div>
-              <span>Encrypted peer-to-peer WebRTC voice calls</span>
+              <span className="flex h-7 w-7 items-center justify-center bg-[#0a0000] text-[#ff1a14]">
+                <PhoneCall className="h-3.5 w-3.5" />
+              </span>
+              <span>WebRTC peer audio calls</span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
-              <span>Salted PBKDF2 passwords & JWT auth via FastAPI</span>
+              <span className="flex h-7 w-7 items-center justify-center bg-[#0a0000] text-[#ff1a14]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+              </span>
+              <span>PBKDF2 + JWT Auth</span>
             </div>
           </div>
         </div>
 
-        {/* Form Panel */}
-        <div className="flex flex-col justify-center p-8">
+        {/* Obsidian Form Panel */}
+        <div className="flex flex-col justify-center bg-[#0c0000] p-8 text-[#ff1a14]">
           <div className="mb-6">
-            <h2 className="text-2xl font-semibold text-white">
-              {mode === 'signin' ? 'Welcome back' : 'Create your account'}
+            <div className="mb-3 h-3 w-8 bg-[#ff1a14]" />
+            <h2 className="font-workbench dr-glow-red text-2xl uppercase tracking-wider">
+              {mode === 'signin' ? 'SIGN IN →' : 'CREATE ACCOUNT →'}
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-2 font-mono-ui text-xs text-[#ff6b66]">
               {mode === 'signin'
-                ? 'Sign in to continue chatting and calling.'
-                : 'Pick a handle and start talking in seconds.'}
+                ? 'Enter your credentials to access the room.'
+                : 'Pick a handle and connect instantly.'}
             </p>
           </div>
 
           {error && (
-            <div className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200">
-              {error}
+            <div className="mb-4 border border-[#ff1a14] bg-[#ff1a14]/15 px-3.5 py-2.5 font-mono-ui text-xs text-[#ffd0ce]">
+              ERROR: {error}
             </div>
           )}
 
@@ -98,7 +114,7 @@ export const AuthPage: React.FC = () => {
             {mode === 'signup' && (
               <>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                  <label className="mb-1.5 block font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#ff1a14]">
                     Display Name
                   </label>
                   <input
@@ -107,11 +123,11 @@ export const AuthPage: React.FC = () => {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Alex Rivera"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2.5 font-mono-ui text-sm text-white placeholder-[#ff1a14]/40 outline-none focus:border-[#ff1a14] focus:ring-1 focus:ring-[#ff1a14]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                  <label className="mb-1.5 block font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#ff1a14]">
                     Username
                   </label>
                   <input
@@ -120,14 +136,14 @@ export const AuthPage: React.FC = () => {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="alex_rivera"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2.5 font-mono-ui text-sm text-white placeholder-[#ff1a14]/40 outline-none focus:border-[#ff1a14] focus:ring-1 focus:ring-[#ff1a14]"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#ff1a14]">
                 Email Address
               </label>
               <input
@@ -136,12 +152,12 @@ export const AuthPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2.5 font-mono-ui text-sm text-white placeholder-[#ff1a14]/40 outline-none focus:border-[#ff1a14] focus:ring-1 focus:ring-[#ff1a14]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block font-mono-ui text-[11px] font-bold uppercase tracking-wider text-[#ff1a14]">
                 Password
               </label>
               <input
@@ -151,48 +167,48 @@ export const AuthPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full border border-[#ff1a14]/70 bg-[#140202] px-3.5 py-2.5 font-mono-ui text-sm text-white placeholder-[#ff1a14]/40 outline-none focus:border-[#ff1a14] focus:ring-1 focus:ring-[#ff1a14]"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full bg-[#ff1a14] px-4 py-3 font-mono-ui text-xs font-bold uppercase tracking-widest text-[#0a0000] transition hover:bg-[#ff3b35] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? 'Please wait…'
+                ? 'CONNECTING…'
                 : mode === 'signin'
-                ? 'Sign In'
-                : 'Create Account'}
+                ? 'SIGN IN →'
+                : 'CREATE ACCOUNT →'}
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-slate-400">
+          <div className="mt-6 text-center font-mono-ui text-xs text-[#ff6b66]">
             {mode === 'signin' ? (
               <>
-                New to CHATJO?{' '}
+                New here?{' '}
                 <button
                   type="button"
                   onClick={() => {
                     setMode('signup');
                     setError(null);
                   }}
-                  className="font-medium text-indigo-400 hover:text-indigo-300"
+                  className="font-bold text-[#ff1a14] underline underline-offset-4 hover:text-white"
                 >
-                  Create an account
+                  Create account
                 </button>
               </>
             ) : (
               <>
-                Already have an account?{' '}
+                Already registered?{' '}
                 <button
                   type="button"
                   onClick={() => {
                     setMode('signin');
                     setError(null);
                   }}
-                  className="font-medium text-indigo-400 hover:text-indigo-300"
+                  className="font-bold text-[#ff1a14] underline underline-offset-4 hover:text-white"
                 >
                   Sign in
                 </button>

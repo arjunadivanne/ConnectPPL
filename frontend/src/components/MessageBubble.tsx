@@ -28,19 +28,19 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
     return (
       <div className="my-2 flex justify-center">
         <div
-          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
+          className={`inline-flex items-center gap-2 border px-3.5 py-1.5 font-mono-ui text-[11px] font-bold uppercase tracking-wider ${
             isMissed
-              ? 'border-rose-500/25 bg-rose-500/10 text-rose-300'
-              : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
+              ? 'border-[#ff1a14] bg-[#ff1a14]/15 text-[#ff1a14]'
+              : 'border-white/50 bg-[#140202] text-white'
           }`}
         >
           {isMissed ? (
             <PhoneMissed className="h-3.5 w-3.5" />
           ) : (
-            <PhoneCall className="h-3.5 w-3.5" />
+            <PhoneCall className="h-3.5 w-3.5 text-[#ff1a14]" />
           )}
           <span>{message.content}</span>
-          <span className="text-[10px] opacity-70">{formatTime(message.created_at)}</span>
+          <span className="opacity-65">{formatTime(message.created_at)}</span>
         </div>
       </div>
     );
@@ -50,9 +50,9 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
 
   return (
     <div className={`group flex w-full ${isMine ? 'justify-end' : 'justify-start'}`}>
-      <div className={`flex max-w-[75%] flex-col ${isMine ? 'items-end' : 'items-start'}`}>
+      <div className={`flex max-w-[78%] flex-col ${isMine ? 'items-end' : 'items-start'}`}>
         {showSenderName && !isMine && message.sender && (
-          <span className="mb-1 ml-1 text-[11px] font-medium text-indigo-300">
+          <span className="mb-1 font-mono-ui text-[10px] font-bold uppercase text-[#ff1a14]">
             {message.sender.display_name}
           </span>
         )}
@@ -62,24 +62,24 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
               type="button"
               onClick={() => onDelete(message.id)}
               title="Delete message"
-              className="rounded-lg p-1 text-slate-500 opacity-0 transition hover:bg-white/5 hover:text-rose-400 group-hover:opacity-100"
+              className="p-1 text-[#ff1a14]/60 opacity-0 transition hover:text-[#ff1a14] group-hover:opacity-100"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           )}
           <div
-            className={`rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-sm ${
+            className={`px-4 py-2.5 text-sm leading-relaxed ${
               isDeleted
-                ? 'border border-white/10 bg-slate-800/40 italic text-slate-400'
+                ? 'border border-[#ff1a14]/35 bg-[#140202] font-mono-ui text-xs italic text-[#ff6b66]'
                 : isMine
-                ? 'rounded-br-md bg-indigo-600 text-white'
-                : 'rounded-bl-md border border-white/5 bg-slate-800 text-slate-100'
+                ? 'bg-[#ff1a14] font-medium text-[#0a0000]'
+                : 'border border-[#ff1a14]/70 bg-[#140202] text-[#fff1f0]'
             }`}
           >
             <p className="whitespace-pre-wrap break-words">{message.content}</p>
           </div>
         </div>
-        <span className="mt-1 px-1 text-[10px] text-slate-500">
+        <span className="mt-1 font-mono-ui text-[10px] text-[#ff6b66]/70">
           {formatTime(message.created_at)}
         </span>
       </div>

@@ -27,12 +27,12 @@ export const CallOverlay: React.FC = () => {
     <>
       {/* Status Toast */}
       {statusMessage && phase === 'idle' && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur">
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3 border-2 border-[#ff1a14] bg-[#0c0000] px-4 py-3 font-mono-ui text-xs font-bold uppercase text-[#ff1a14] shadow-2xl">
           <span>{statusMessage}</span>
           <button
             type="button"
             onClick={clearStatus}
-            className="text-slate-400 hover:text-white"
+            className="hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -41,21 +41,25 @@ export const CallOverlay: React.FC = () => {
 
       {/* Incoming Call Modal */}
       {phase === 'incoming' && peer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md">
-          <div className="flex w-full max-w-xs flex-col items-center rounded-3xl border border-white/10 bg-slate-900 p-8 text-center shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+          <div className="flex w-full max-w-xs flex-col items-center border-2 border-[#ff1a14] bg-[#0c0000] p-8 text-center shadow-2xl">
             <div className="relative flex items-center justify-center">
-              <span className="animate-pulse-ring absolute h-24 w-24 rounded-full bg-emerald-500/40" />
+              <span className="animate-pulse-ring absolute h-24 w-24 border-2 border-[#ff1a14]" />
               <Avatar name={peer.display_name} src={peer.avatar_url} size="xl" />
             </div>
-            <h3 className="mt-6 text-xl font-bold text-white">{peer.display_name}</h3>
-            <p className="mt-1 text-sm text-emerald-400">Incoming audio call…</p>
+            <h3 className="mt-6 font-mono-ui text-lg font-bold uppercase text-white">
+              {peer.display_name}
+            </h3>
+            <p className="mt-1 font-mono-ui text-xs uppercase tracking-widest text-[#ff1a14] animate-dr-blink">
+              INCOMING AUDIO CALL…
+            </p>
 
             <div className="mt-8 flex items-center gap-6">
               <button
                 type="button"
                 onClick={rejectCall}
                 title="Decline"
-                className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg shadow-rose-600/30 transition hover:bg-rose-500"
+                className="flex h-14 w-14 items-center justify-center border-2 border-[#ff1a14] bg-[#140202] text-[#ff1a14] transition hover:bg-[#ff1a14] hover:text-[#0a0000]"
               >
                 <PhoneOff className="h-6 w-6" />
               </button>
@@ -63,7 +67,7 @@ export const CallOverlay: React.FC = () => {
                 type="button"
                 onClick={acceptCall}
                 title="Accept"
-                className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-500"
+                className="flex h-14 w-14 items-center justify-center bg-[#ff1a14] text-[#0a0000] transition hover:bg-[#ff3b35]"
               >
                 <Phone className="h-6 w-6" />
               </button>
@@ -72,26 +76,21 @@ export const CallOverlay: React.FC = () => {
         </div>
       )}
 
-      {/* Outgoing / Connecting / Active Floating Call Pill */}
+      {/* Outgoing / Connecting / Active Call Bar */}
       {(phase === 'outgoing' || phase === 'connecting' || phase === 'active') && peer && (
-        <div className="fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-2xl border border-emerald-500/30 bg-slate-900/95 px-4 py-3 shadow-2xl backdrop-blur-xl">
+        <div className="fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 border-2 border-[#ff1a14] bg-[#0c0000] px-4 py-3 shadow-2xl">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative">
-              {phase === 'active' && (
-                <span className="animate-pulse-ring absolute inset-0 rounded-full bg-emerald-500/30" />
-              )}
-              <Avatar name={peer.display_name} src={peer.avatar_url} size="md" />
-            </div>
+            <Avatar name={peer.display_name} src={peer.avatar_url} size="md" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">
+              <p className="truncate font-mono-ui text-xs font-bold uppercase text-white">
                 {peer.display_name}
               </p>
-              <p className="text-xs text-emerald-400">
+              <p className="font-mono-ui text-[11px] uppercase tracking-wider text-[#ff1a14]">
                 {phase === 'outgoing'
-                  ? 'Calling…'
+                  ? 'CALLING…'
                   : phase === 'connecting'
-                  ? 'Connecting audio…'
-                  : formatElapsed(elapsedSeconds)}
+                  ? 'CONNECTING AUDIO…'
+                  : `LIVE • ${formatElapsed(elapsedSeconds)}`}
               </p>
             </div>
           </div>
@@ -101,21 +100,21 @@ export const CallOverlay: React.FC = () => {
               type="button"
               onClick={toggleMute}
               title={muted ? 'Unmute microphone' : 'Mute microphone'}
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition ${
+              className={`flex h-10 w-10 items-center justify-center border border-[#ff1a14] transition ${
                 muted
-                  ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40'
-                  : 'bg-white/10 text-white hover:bg-white/20'
+                  ? 'bg-[#ff1a14] text-[#0a0000]'
+                  : 'bg-[#140202] text-[#ff1a14] hover:bg-[#1f0404]'
               }`}
             >
-              {muted ? <MicOff className="h-4.5 w-4.5" /> : <Mic className="h-4.5 w-4.5" />}
+              {muted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={hangUp}
               title="Hang up"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-600 text-white transition hover:bg-rose-500"
+              className="flex h-10 w-10 items-center justify-center bg-[#ff1a14] text-[#0a0000] transition hover:bg-[#ff3b35]"
             >
-              <PhoneOff className="h-4.5 w-4.5" />
+              <PhoneOff className="h-4 w-4" />
             </button>
           </div>
         </div>
